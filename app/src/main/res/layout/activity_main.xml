@@ -7,18 +7,18 @@
     android:background="#E8F0E1"
     android:scrollbars="none">
 
-    <!-- FrameLayout is the scrollable canvas — NatureCanvasView fills it
-         and draws in the SAME coordinate space as the boxes above it. -->
+    <!--
+        FrameLayout is the scrollable content surface.
+        NatureCanvasView is declared LAST so it renders ON TOP of all boxes,
+        exactly like z-index:10 in the HTML. clickable=false lets touches
+        pass through to the buttons underneath.
+    -->
     <FrameLayout
         android:id="@+id/contentFrame"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <com.nature.overgrowth.NatureCanvasView
-            android:id="@+id/natureCanvas"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
+        <!-- ── UI boxes (drawn first = behind vines) ── -->
         <LinearLayout
             android:id="@+id/contentLayout"
             android:layout_width="match_parent"
@@ -40,11 +40,15 @@
                 xmlns:app="http://schemas.android.com/apk/res-auto">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="32dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="The Secret Garden" android:textSize="28sp" android:textStyle="bold"
-                        android:textColor="#2B3D26" android:fontFamily="serif" android:layout_marginBottom="16dp"/>
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Watch as living vines, leaves and flowers grow organically across the screen. Tap Grow to let nature burst outward from every card border."
+                    <TextView android:id="@+id/txt1a"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="The Secret Garden"
+                        android:textSize="28sp" android:textStyle="bold"
+                        android:textColor="#2B3D26" android:fontFamily="serif"
+                        android:layout_marginBottom="16dp"/>
+                    <TextView android:id="@+id/txt1b"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Watch as living vines, leaves and flowers grow organically from every card border. Each tap bursts new life outward and inward along the edges."
                         android:textSize="15sp" android:textColor="#4A5C3C" android:lineSpacingMultiplier="1.6"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -60,11 +64,14 @@
                 xmlns:app="http://schemas.android.com/apk/res-auto">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="24dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="🌿  Smart Growth" android:textSize="20sp" android:textStyle="bold"
+                    <TextView android:id="@+id/txt2a"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🌿  Smart Growth"
+                        android:textSize="20sp" android:textStyle="bold"
                         android:textColor="#2B3D26" android:layout_marginBottom="10dp"/>
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Branches sense the UI boxes beneath them. Vines curl around edges and gracefully avoid text, then bloom into leaves and flowers at their tips."
+                    <TextView android:id="@+id/txt2b"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Branches sense the text and gracefully curl around it. Leaves and flowers bloom at vine tips — bigger ones in open space, smaller ones near content."
                         android:textSize="14sp" android:textColor="#556649" android:lineSpacingMultiplier="1.5"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -79,30 +86,33 @@
                 android:padding="20dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                    <TextView android:id="@+id/leafCount" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="0"
-                        android:textSize="32sp" android:textStyle="bold" android:textColor="#4A7C36"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    <TextView android:id="@+id/leafCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="32sp" android:textStyle="bold" android:textColor="#4A7C36"/>
+                    <TextView android:id="@+id/txt3a"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="Leaves" android:textSize="12sp" android:textColor="#6B8C5A"/>
                 </LinearLayout>
                 <View android:layout_width="1dp" android:layout_height="match_parent"
                     android:background="#8AB07A" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                    <TextView android:id="@+id/flowerCount" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="0"
-                        android:textSize="32sp" android:textStyle="bold" android:textColor="#C850A0"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    <TextView android:id="@+id/flowerCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="32sp" android:textStyle="bold" android:textColor="#C850A0"/>
+                    <TextView android:id="@+id/txt3b"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="Flowers" android:textSize="12sp" android:textColor="#6B8C5A"/>
                 </LinearLayout>
                 <View android:layout_width="1dp" android:layout_height="match_parent"
                     android:background="#8AB07A" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                    <TextView android:id="@+id/branchCount" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="0"
-                        android:textSize="32sp" android:textStyle="bold" android:textColor="#8B6914"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    <TextView android:id="@+id/branchCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="32sp" android:textStyle="bold" android:textColor="#8B6914"/>
+                    <TextView android:id="@+id/txt3c"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="Vines" android:textSize="12sp" android:textColor="#6B8C5A"/>
                 </LinearLayout>
             </LinearLayout>
@@ -121,11 +131,14 @@
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="❝" android:textSize="48sp" android:textColor="#8AB07A"
                         android:layout_marginBottom="8dp"/>
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    <TextView android:id="@+id/txt4a"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:text="Adopt the pace of nature: her secret is patience."
                         android:textSize="18sp" android:textStyle="italic" android:textColor="#2B3D26"
-                        android:fontFamily="serif" android:lineSpacingMultiplier="1.6" android:layout_marginBottom="16dp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:fontFamily="serif" android:lineSpacingMultiplier="1.6"
+                        android:layout_marginBottom="16dp"/>
+                    <TextView android:id="@+id/txt4b"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="— Ralph Waldo Emerson" android:textSize="13sp" android:textColor="#7A9A6A"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -141,33 +154,39 @@
                 xmlns:app="http://schemas.android.com/apk/res-auto">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="24dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="What grows here" android:textSize="16sp" android:textStyle="bold"
+                    <TextView android:id="@+id/txt5a"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="What grows here"
+                        android:textSize="16sp" android:textStyle="bold"
                         android:textColor="#2B3D26" android:layout_marginBottom="14dp"/>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:orientation="horizontal" android:layout_marginBottom="10dp">
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="🌱  Vines" android:textSize="14sp"
-                            android:textColor="#4A5C3C" android:layout_marginEnd="8dp"
-                            android:background="@drawable/bg_tag" android:padding="10dp"/>
+                            android:layout_weight="1" android:text="🌱  Vines"
+                            android:textSize="14sp" android:textColor="#4A5C3C"
+                            android:layout_marginEnd="8dp" android:background="@drawable/bg_tag" android:padding="10dp"/>
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="🍃  Leaves" android:textSize="14sp"
-                            android:textColor="#4A5C3C" android:background="@drawable/bg_tag" android:padding="10dp"/>
+                            android:layout_weight="1" android:text="🍃  Leaves"
+                            android:textSize="14sp" android:textColor="#4A5C3C"
+                            android:background="@drawable/bg_tag" android:padding="10dp"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:orientation="horizontal">
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="🌸  Flowers" android:textSize="14sp"
-                            android:textColor="#4A5C3C" android:layout_marginEnd="8dp"
-                            android:background="@drawable/bg_tag" android:padding="10dp"/>
+                            android:layout_weight="1" android:text="🌸  Flowers"
+                            android:textSize="14sp" android:textColor="#4A5C3C"
+                            android:layout_marginEnd="8dp" android:background="@drawable/bg_tag" android:padding="10dp"/>
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="✨  Magic" android:textSize="14sp"
-                            android:textColor="#4A5C3C" android:background="@drawable/bg_tag" android:padding="10dp"/>
+                            android:layout_weight="1" android:text="✨  Magic"
+                            android:textSize="14sp" android:textColor="#4A5C3C"
+                            android:background="@drawable/bg_tag" android:padding="10dp"/>
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
+            <!-- Controls panel — vines avoid this entirely (like .controls-target in HTML) -->
             <LinearLayout
+                android:id="@+id/controlsPanel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -195,5 +214,18 @@
             </LinearLayout>
 
         </LinearLayout>
+
+        <!--
+            NatureCanvasView declared LAST = rendered ON TOP of all boxes.
+            clickable=false + focusable=false = touch events fall through to buttons.
+            Mirrors HTML canvas z-index:10 over ui-layer z-index:1.
+        -->
+        <com.nature.overgrowth.NatureCanvasView
+            android:id="@+id/natureCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"/>
+
     </FrameLayout>
 </ScrollView>
